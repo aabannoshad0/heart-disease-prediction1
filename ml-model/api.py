@@ -1,4 +1,4 @@
-
+```python
 from pathlib import Path
 
 import joblib
@@ -15,18 +15,23 @@ saved_data = joblib.load(MODEL_PATH)
 model = saved_data["model"]
 features = saved_data["features"]
 
+# Create FastAPI application
 app = FastAPI(title="Heart Disease Prediction API")
 
-# Allow the Next.js frontend to connect
+# Allow frontend connections
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=[
+        "http://localhost:3000",
+        "https://heart-disease-frontend-lime.vercel.app"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
+# Input data structure
 class HeartData(BaseModel):
     age: float
     sex: float
@@ -43,13 +48,18 @@ class HeartData(BaseModel):
     thal: float
 
 
+# Home route
 @app.get("/")
 def home():
-    return {"message": "Heart Disease Prediction API is running!"}
+    return {
+        "message": "Heart Disease Prediction API is running!"
+    }
 
 
+# Prediction route
 @app.post("/predict")
 def predict(data: HeartData):
+
     input_data = pd.DataFrame(
         [[getattr(data, feature) for feature in features]],
         columns=features
@@ -63,3 +73,4 @@ def predict(data: HeartData):
                   else "Lower predicted risk",
         "disclaimer": "Educational demonstration only, not a medical diagnosis."
     }
+```
