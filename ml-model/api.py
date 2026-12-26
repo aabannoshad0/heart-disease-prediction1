@@ -73,4 +73,4 @@ def predict(data: HeartData):
                   else "Lower predicted risk",
         "disclaimer": "Educational demonstration only, not a medical diagnosis."
     }
-```
+
